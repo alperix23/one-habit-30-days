@@ -194,7 +194,10 @@ export default function SelectHabitScreen() {
               activeOpacity={0.8}
             >
               {loading ? (
-                <ActivityIndicator color="#FFFFFF" />
+                <View style={styles.loadingContainer}>
+                  <ActivityIndicator color="#FFFFFF" size="large" />
+                  <Text style={styles.loadingText}>Yükleniyor...</Text>
+                </View>
               ) : (
                 <Text style={styles.startButtonText}>30 Günlük Yolculuğa Başla</Text>
               )}

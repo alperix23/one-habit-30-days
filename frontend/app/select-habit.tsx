@@ -46,6 +46,8 @@ export default function SelectHabitScreen() {
   const handleStartHabit = async () => {
     const habitName = customHabit.trim() || (selectedPreset ? PRESET_HABITS.find(h => h.id === selectedPreset)?.name : '');
     
+    console.log('handleStartHabit called with:', { habitName, customHabit, selectedPreset });
+    
     if (!habitName) {
       Alert.alert('No Habit Selected', 'Please enter a custom habit or select a preset.');
       return;
@@ -54,21 +56,29 @@ export default function SelectHabitScreen() {
     setLoading(true);
     try {
       const deviceId = await getDeviceId();
+      console.log('Device ID:', deviceId);
+      console.log('Backend URL:', BACKEND_URL);
+      console.log('Full URL:', `${BACKEND_URL}/api/habits`);
+      
+      const requestBody = {
+        device_id: deviceId,
+        name: habitName,
+        is_custom: !selectedPreset,
+        preset_type: selectedPreset,
+      };
+      console.log('Request body:', requestBody);
       
       const response = await fetch(`${BACKEND_URL}/api/habits`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          device_id: deviceId,
-          name: habitName,
-          is_custom: !selectedPreset,
-          preset_type: selectedPreset,
-        }),
+        body: JSON.stringify(requestBody),
       });
 
+      console.log('Response status:', response.status);
       const data = await response.json();
+      console.log('Response data:', data);
 
       if (!response.ok) {
         Alert.alert('Error', data.detail || 'Failed to create habit');
@@ -78,12 +88,14 @@ export default function SelectHabitScreen() {
 
       // Store habit locally
       await AsyncStorage.setItem('active_habit', JSON.stringify(data));
+      console.log('Habit stored in AsyncStorage, navigating to home...');
       
       // Navigate to home
       router.replace('/home');
+      console.log('Navigation triggered');
     } catch (error) {
       console.error('Error creating habit:', error);
-      Alert.alert('Error', 'Failed to create habit. Please try again.');
+      Alert.alert('Error', `Failed to create habit: ${error.message}`);
     } finally {
       setLoading(false);
     }

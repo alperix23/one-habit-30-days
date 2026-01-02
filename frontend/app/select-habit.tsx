@@ -95,13 +95,18 @@ export default function SelectHabitScreen() {
       await AsyncStorage.setItem('active_habit', JSON.stringify(data));
       console.log('Habit stored in AsyncStorage, navigating to home...');
       
-      // Navigate to home
+      // Small delay to ensure storage is complete
+      await new Promise(resolve => setTimeout(resolve, 100));
+      
+      // Navigate to home - keep loading state active during navigation
+      console.log('Triggering navigation to home...');
       router.replace('/home');
-      console.log('Navigation triggered');
+      
+      // Don't set loading to false here - let the next page handle it
+      console.log('Navigation triggered successfully');
     } catch (error) {
       console.error('Error creating habit:', error);
-      Alert.alert('Hata', `Alışkanlık oluşturulamadı: ${error.message}`);
-    } finally {
+      Alert.alert('Hata', `Alışkanlık oluşturulamadı: ${error.message || 'Bilinmeyen hata'}`);
       setLoading(false);
     }
   };

@@ -45,6 +45,12 @@ export default function SelectHabitScreen() {
   };
 
   const handleStartHabit = async () => {
+    // Prevent multiple clicks
+    if (loading) {
+      console.log('Already loading, ignoring click');
+      return;
+    }
+
     const habitName = customHabit.trim() || (selectedPreset ? PRESET_HABITS.find(h => h.id === selectedPreset)?.name : '');
     
     console.log('handleStartHabit called with:', { habitName, customHabit, selectedPreset });
@@ -55,6 +61,7 @@ export default function SelectHabitScreen() {
     }
 
     setLoading(true);
+    
     try {
       const deviceId = await getDeviceId();
       console.log('Device ID:', deviceId);
@@ -91,19 +98,37 @@ export default function SelectHabitScreen() {
         return;
       }
 
-      // Store habit locally
-      await AsyncStorage.setItem('active_habit', JSON.stringify(data));
-      console.log('Habit stored in AsyncStorage, navigating to home...');
+      // Store habit locally with verification
+      try {
+        await AsyncStorage.setItem('active_habit', JSON.stringify(data));
+        
+        // Verify storage was successful
+        const stored = await AsyncStorage.getItem('active_habit');
+        if (!stored) {
+          throw new Error('AsyncStorage verification failed');
+        }
+        console.log('Habit stored and verified in AsyncStorage');
+      } catch (storageError) {
+        console.error('AsyncStorage error:', storageError);
+        Alert.alert('Hata', 'Alışkanlık kaydedilemedi. Lütfen tekrar deneyin.');
+        setLoading(false);
+        return;
+      }
       
-      // Small delay to ensure storage is complete
-      await new Promise(resolve => setTimeout(resolve, 100));
+      // Small delay to ensure all state updates are processed
+      await new Promise(resolve => setTimeout(resolve, 200));
       
-      // Navigate to home - keep loading state active during navigation
-      console.log('Triggering navigation to home...');
-      router.replace('/home');
+      // Navigate to home
+      console.log('Navigating to home...');
+      try {
+        router.replace('/home');
+        console.log('Navigation triggered successfully');
+      } catch (navError) {
+        console.error('Navigation error:', navError);
+        // Fallback: try router.push instead
+        router.push('/home');
+      }
       
-      // Don't set loading to false here - let the next page handle it
-      console.log('Navigation triggered successfully');
     } catch (error) {
       console.error('Error creating habit:', error);
       Alert.alert('Hata', `Alışkanlık oluşturulamadı: ${error.message || 'Bilinmeyen hata'}`);

@@ -107,51 +107,63 @@ user_problem_statement: "Build 'One Habit 30 Days' mobile app - minimalist habit
 backend:
   - task: "Create habit API endpoint"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Created POST /api/habits endpoint with device_id based user identification. Enforces one active habit per user."
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: POST /api/habits works perfectly. Successfully created habit with device_id 'test_device_123'. One active habit enforcement working - correctly blocks second habit creation with 400 error. Habit properties (status: active, current_day: 1) are correct."
   
   - task: "Get user habits API endpoint"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Created GET /api/habits/{device_id} and GET /api/habits/{device_id}/active endpoints"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Both GET endpoints working perfectly. GET /api/habits/{device_id}/active correctly returns active habit and null for non-existent devices. GET /api/habits/{device_id} returns all habits for device as expected."
   
   - task: "Complete day API endpoint"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Created POST /api/habits/{habit_id}/complete endpoint. Tracks completed days and auto-completes habit after 30 days."
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: POST /api/habits/{habit_id}/complete working perfectly. Day completion tracking works, duplicate day detection works (returns 'already marked as complete'), 30-day completion logic works (status changes to 'completed' after day 30), invalid habit_id properly rejected with 400 error."
   
   - task: "Abandon habit API endpoint"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Created PUT /api/habits/{habit_id}/abandon endpoint to allow users to abandon current habit"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: PUT /api/habits/{habit_id}/abandon working perfectly. Successfully abandons habit and allows creation of new habit afterwards. Tested full cycle: create → abandon → create new habit."
 
 frontend:
   - task: "Welcome/Onboarding screen"

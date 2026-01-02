@@ -31,21 +31,29 @@ export default function HomeScreen() {
   const [todayCompleted, setTodayCompleted] = useState(false);
 
   useEffect(() => {
+    console.log('HomeScreen mounted, loading habit...');
     loadHabit();
   }, []);
 
   const loadHabit = async () => {
+    console.log('loadHabit called');
     try {
       const storedHabit = await AsyncStorage.getItem('active_habit');
+      console.log('Stored habit from AsyncStorage:', storedHabit);
+      
       if (storedHabit) {
         const habitData = JSON.parse(storedHabit);
+        console.log('Parsed habit data:', habitData);
         setHabit(habitData);
         
         // Check if today is already completed
         const today = new Date().toISOString().split('T')[0];
-        setTodayCompleted(habitData.completed_days?.includes(today) || false);
+        const completed = habitData.completed_days?.includes(today) || false;
+        console.log('Today completed?', completed);
+        setTodayCompleted(completed);
       } else {
         // No active habit, go back to selection
+        console.log('No active habit found, redirecting to select-habit');
         router.replace('/select-habit');
       }
     } catch (error) {

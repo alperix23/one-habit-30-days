@@ -1,21 +1,27 @@
 {
   "expo": {
-    "name": "frontend",
-    "slug": "frontend",
+    "name": "Bir Alışkanlık 30 Gün",
+    "slug": "one-habit-30-days",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "frontend",
-    "userInterfaceStyle": "automatic",
+    "scheme": "onehabit",
+    "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.onehabit.thirtydays",
+      "infoPlist": {
+        "CFBundleDisplayName": "Bir Alışkanlık"
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#000"
+        "backgroundColor": "#F5F5F5"
       },
+      "package": "com.onehabit.thirtydays",
+      "versionCode": 1,
       "edgeToEdgeEnabled": true
     },
     "web": {

@@ -212,10 +212,10 @@ export default function SelectHabitScreen() {
             <TouchableOpacity
               style={[
                 styles.startButton,
-                (!customHabit.trim() && !selectedPreset) && styles.startButtonDisabled,
+                (loading || (!customHabit.trim() && !selectedPreset)) && styles.startButtonDisabled,
               ]}
               onPress={handleStartHabit}
-              disabled={loading || (!customHabit.trim() && !selectedPreset)}
+              disabled={loading}
               activeOpacity={0.8}
             >
               {loading ? (

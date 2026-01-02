@@ -20,11 +20,12 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 const { width } = Dimensions.get('window');
 
 const PRESET_HABITS = [
-  { id: 'water', name: 'Drink water', icon: '💧' },
-  { id: 'walk', name: 'Walk 10 minutes', icon: '🚶' },
-  { id: 'stretch', name: 'Stretch', icon: '🧘' },
-  { id: 'read', name: 'Read', icon: '📖' },
-  { id: 'meditate', name: 'Meditate', icon: '🧠' },
+  { id: 'quit_smoking', name: 'Sigarayı bırak', icon: '🚭' },
+  { id: 'drink_water', name: 'Su iç', icon: '💧' },
+  { id: 'run', name: '10 dakika koş', icon: '🏃' },
+  { id: 'pushups', name: '20 şınav çek', icon: '💪' },
+  { id: 'read', name: '10 sayfa kitap oku', icon: '📖' },
+  { id: 'quit_gambling', name: 'Kumarı bırak', icon: '🎰' },
 ];
 
 const BACKEND_URL = process.env.EXPO_PUBLIC_BACKEND_URL || '';
@@ -49,7 +50,7 @@ export default function SelectHabitScreen() {
     console.log('handleStartHabit called with:', { habitName, customHabit, selectedPreset });
     
     if (!habitName) {
-      Alert.alert('No Habit Selected', 'Please enter a custom habit or select a preset.');
+      Alert.alert('Alışkanlık Seçilmedi', 'Lütfen özel bir alışkanlık girin veya hazır seçeneklerden birini seçin.');
       return;
     }
 
@@ -81,7 +82,11 @@ export default function SelectHabitScreen() {
       console.log('Response data:', data);
 
       if (!response.ok) {
-        Alert.alert('Error', data.detail || 'Failed to create habit');
+        if (data.detail && data.detail.includes('already have an active habit')) {
+          Alert.alert('Hata', 'Zaten aktif bir alışkanlığınız var. Önce mevcut 30 günlük döngüyü tamamlayın.');
+        } else {
+          Alert.alert('Hata', data.detail || 'Alışkanlık oluşturulamadı');
+        }
         setLoading(false);
         return;
       }
@@ -95,7 +100,7 @@ export default function SelectHabitScreen() {
       console.log('Navigation triggered');
     } catch (error) {
       console.error('Error creating habit:', error);
-      Alert.alert('Error', `Failed to create habit: ${error.message}`);
+      Alert.alert('Hata', `Alışkanlık oluşturulamadı: ${error.message}`);
     } finally {
       setLoading(false);
     }
@@ -123,17 +128,17 @@ export default function SelectHabitScreen() {
         >
           <View style={styles.content}>
             {/* Header */}
-            <Text style={styles.title}>Choose Your Habit</Text>
+            <Text style={styles.title}>Alışkanlığını Seç</Text>
             <Text style={styles.subtitle}>
-              Pick one habit to focus on for the next 30 days.
+              Önümüzdeki 30 gün boyunca odaklanacağın bir alışkanlık seç.
             </Text>
 
             {/* Custom Input */}
             <View style={styles.section}>
-              <Text style={styles.sectionLabel}>Create your own</Text>
+              <Text style={styles.sectionLabel}>Kendin oluştur</Text>
               <TextInput
                 style={styles.input}
-                placeholder="e.g., Read 5 pages"
+                placeholder="Örneğin: Her gün 5 sayfa oku"
                 placeholderTextColor="#999999"
                 value={customHabit}
                 onChangeText={handleCustomInputChange}
@@ -144,7 +149,7 @@ export default function SelectHabitScreen() {
             {/* Divider */}
             <View style={styles.divider}>
               <View style={styles.dividerLine} />
-              <Text style={styles.dividerText}>or choose a preset</Text>
+              <Text style={styles.dividerText}>veya hazır seçeneklerden seç</Text>
               <View style={styles.dividerLine} />
             </View>
 
@@ -186,7 +191,7 @@ export default function SelectHabitScreen() {
               {loading ? (
                 <ActivityIndicator color="#FFFFFF" />
               ) : (
-                <Text style={styles.startButtonText}>Start 30-Day Journey</Text>
+                <Text style={styles.startButtonText}>30 Günlük Yolculuğa Başla</Text>
               )}
             </TouchableOpacity>
           </View>

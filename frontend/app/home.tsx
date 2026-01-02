@@ -81,7 +81,7 @@ export default function HomeScreen() {
       const data = await response.json();
 
       if (!response.ok) {
-        Alert.alert('Error', data.detail || 'Failed to mark day as complete');
+        Alert.alert('Hata', data.detail || 'Gün tamamlanamadı');
         setCompleting(false);
         return;
       }
@@ -106,7 +106,7 @@ export default function HomeScreen() {
       }
     } catch (error) {
       console.error('Error completing day:', error);
-      Alert.alert('Error', 'Failed to mark day as complete. Please try again.');
+      Alert.alert('Hata', 'Gün tamamlanamadı. Lütfen tekrar deneyin.');
     } finally {
       setCompleting(false);
     }
@@ -139,9 +139,9 @@ export default function HomeScreen() {
 
         {/* Day Counter */}
         <View style={styles.daySection}>
-          <Text style={styles.dayLabel}>Day</Text>
+          <Text style={styles.dayLabel}>Gün</Text>
           <Text style={styles.dayNumber}>{habit.current_day}</Text>
-          <Text style={styles.dayTotal}>of 30</Text>
+          <Text style={styles.dayTotal}>/ 30</Text>
         </View>
 
         {/* Progress Bar */}
@@ -150,7 +150,7 @@ export default function HomeScreen() {
             <View style={[styles.progressBar, { width: `${progressPercentage}%` }]} />
           </View>
           <Text style={styles.progressText}>
-            {habit.completed_days?.length || 0} days completed
+            {habit.completed_days?.length || 0} gün tamamlandı
           </Text>
         </View>
 
@@ -169,14 +169,14 @@ export default function HomeScreen() {
               <ActivityIndicator color="#FFFFFF" />
             ) : (
               <Text style={styles.completeButtonText}>
-                {todayCompleted ? 'Done Today ✓' : 'Done Today'}
+                {todayCompleted ? 'Bugün Tamamlandı ✓' : 'Bugün Tamamlandı'}
               </Text>
             )}
           </TouchableOpacity>
 
           {todayCompleted && (
             <Text style={styles.completedMessage}>
-              Great job! See you tomorrow.
+              Harika! Yarın görüşürüz.
             </Text>
           )}
         </View>

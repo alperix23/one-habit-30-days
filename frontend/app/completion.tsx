@@ -63,8 +63,8 @@ export default function CompletionScreen() {
         {/* Success Message */}
         <View style={styles.celebrationSection}>
           <Text style={styles.celebrationEmoji}>🎉</Text>
-          <Text style={styles.celebrationTitle}>You Did It!</Text>
-          <Text style={styles.celebrationSubtitle}>30 days completed</Text>
+          <Text style={styles.celebrationTitle}>Başardın!</Text>
+          <Text style={styles.celebrationSubtitle}>30 gün tamamlandı</Text>
         </View>
 
         {/* Habit Summary */}
@@ -72,8 +72,9 @@ export default function CompletionScreen() {
           <Text style={styles.habitName}>{habit.name}</Text>
           <View style={styles.statsContainer}>
             <Text style={styles.statsText}>
-              You showed up{' '}
-              <Text style={styles.statsHighlight}>{completionRate} out of 30 days</Text>
+              <Text style={styles.statsHighlight}>{completionRate} günde</Text>
+              {' '}30 günün{' '}
+              <Text style={styles.statsHighlight}>{completionRate}</Text> gününü tamamladın
             </Text>
           </View>
         </View>
@@ -81,8 +82,8 @@ export default function CompletionScreen() {
         {/* Message */}
         <View style={styles.messageSection}>
           <Text style={styles.message}>
-            Consistency beats perfection.{"\n"}
-            You built a foundation.
+            Tutarlılık mükemmellikten önemlidir.{"\n"}
+            Bir temel oluşturdun.
           </Text>
         </View>
 
@@ -93,7 +94,7 @@ export default function CompletionScreen() {
             onPress={handleChooseNewHabit}
             activeOpacity={0.8}
           >
-            <Text style={styles.primaryButtonText}>Choose New Habit</Text>
+            <Text style={styles.primaryButtonText}>Yeni Alışkanlık Seç</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -101,7 +102,7 @@ export default function CompletionScreen() {
             onPress={handleRestartSameHabit}
             activeOpacity={0.8}
           >
-            <Text style={styles.secondaryButtonText}>Restart Same Habit</Text>
+            <Text style={styles.secondaryButtonText}>Aynı Alışkanlığa Devam Et</Text>
           </TouchableOpacity>
         </View>
       </View>

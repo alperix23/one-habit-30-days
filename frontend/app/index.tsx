@@ -10,20 +10,20 @@ export default function WelcomeScreen() {
     <SafeAreaView style={styles.container}>
       <View style={styles.content}>
         {/* App Title */}
-        <Text style={styles.title}>One Habit{"\n"}30 Days</Text>
+        <Text style={styles.title}>Bir Alışkanlık{"\n"}30 Gün</Text>
         
         {/* Philosophy */}
         <View style={styles.philosophyContainer}>
           <Text style={styles.philosophy}>
-            Focus on one habit at a time.{"\n"}
-            Build it for 30 days.{"\n"}
-            No distractions. No overload.
+            Aynı anda sadece bir alışkanlığa odaklan.{"\n"}
+            30 gün boyunca sürdür.{"\n"}
+            Dikkat dağınıklığı yok. Aşırı yük yok.
           </Text>
         </View>
         
         {/* Tagline */}
         <Text style={styles.tagline}>
-          You don't fail habits.{"\n"}You overload them.
+          Alışkanlıklar başarısız olmaz.{"\n"}Aşırı yüklenirler.
         </Text>
         
         {/* CTA Button */}
@@ -32,7 +32,7 @@ export default function WelcomeScreen() {
           onPress={() => router.push('/select-habit')}
           activeOpacity={0.8}
         >
-          <Text style={styles.buttonText}>Get Started</Text>
+          <Text style={styles.buttonText}>Başla</Text>
         </TouchableOpacity>
       </View>
     </SafeAreaView>
